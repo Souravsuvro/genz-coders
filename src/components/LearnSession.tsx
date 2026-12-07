@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Bench } from "@/components/Bench";
 import { Stage } from "@/components/Stage";
+import { ProgressTrack } from "@/components/ProgressTrack";
 import { playCue, unlockAudio } from "@/lib/audio";
 import {
   apply,
@@ -14,6 +15,7 @@ import {
   MISSIONS,
   missionById,
   nextMissionId,
+  STARS_PER_CLEAR,
   type MissionId,
   type Save,
   type Sim,
@@ -96,7 +98,11 @@ export function LearnSession({ save, setSave }: { save: Save; setSave: (s: Save)
       setClearedNow(true);
       setStepLabel("Lesson complete");
       if (first) {
-        setSave({ ...save, stars: save.stars + 3, cleared: [...save.cleared, mission.id] });
+        setSave({
+          ...save,
+          stars: save.stars + STARS_PER_CLEAR,
+          cleared: [...save.cleared, mission.id],
+        });
       }
     } else if (!cancel.current) {
       setStepLabel("");
@@ -105,106 +111,108 @@ export function LearnSession({ save, setSave }: { save: Save; setSave: (s: Save)
   }
 
   return (
-    <div className="learn-layout">
-      <aside className="mission-switch" aria-label="Missions">
-        {MISSIONS.map((m) => {
-          const on = m.id === missionId;
-          const done = save.cleared.includes(m.id);
-          return (
-            <button
-              key={m.id}
-              type="button"
-              className={on ? "mission-card is-on" : "mission-card"}
-              onClick={() => setMissionId(m.id)}
-            >
-              <span className="mission-kicker">
-                {m.club ? "Club" : "Free"} · {m.level}
-                {done ? " · ★" : ""}
-              </span>
-              <span className="mission-title">{m.title}</span>
-              <span className="mission-blurb">{m.blurb}</span>
-            </button>
-          );
-        })}
-      </aside>
-
-      <section className="learn-stage card-panel">
-        <header className="panel-head">
-          <div>
-            <p className="kicker">{mission.level}</p>
-            <h1>{mission.title}</h1>
-          </div>
-          <p className="collected">
-            {sim.collected} / {mission.stars.length} stars
-          </p>
-        </header>
-        <Stage mission={mission} sim={sim} critter={save.critter} critterName={displayName} trail={trail} stepLabel={stepLabel} />
-        {clearedNow && (
-          <div className="success-banner" role="status">
-            <p className="success-title">{displayName} made it</p>
-            <p>
-              {earnedNow
-                ? "Every block ran in order. Three stars added."
-                : "The path worked again. Stars for this lesson were already counted."}
-            </p>
-            <div className="success-actions">
-              <button type="button" className="btn btn-quiet" onClick={resetBoard}>
-                Run it again
+    <div className="learn-wrap">
+      <ProgressTrack save={save} />
+      <div className="learn-layout">
+        <aside className="mission-switch" aria-label="Missions">
+          {MISSIONS.map((m) => {
+            const on = m.id === missionId;
+            const done = save.cleared.includes(m.id);
+            return (
+              <button
+                key={m.id}
+                type="button"
+                className={`mission-card${on ? " is-on" : ""}${done ? " is-done" : ""}`}
+                onClick={() => setMissionId(m.id)}
+              >
+                <span className="mission-kicker">
+                  {m.club ? "Club" : "Free"} · {m.level}
+                  {done ? " · Done" : ""}
+                </span>
+                <span className="mission-title">{m.title}</span>
+                <span className="mission-blurb">{m.blurb}</span>
               </button>
-              {nextId && (
-                <button type="button" className="btn btn-teal" onClick={() => setMissionId(nextId)}>
-                  Next lesson
+            );
+          })}
+        </aside>
+
+        <section className="learn-stage card-panel">
+          <header className="panel-head">
+            <div>
+              <p className="kicker">{mission.level}</p>
+              <h1>{mission.title}</h1>
+            </div>
+            <p className="collected">
+              {sim.collected} / {mission.stars.length} stars
+            </p>
+          </header>
+          <Stage mission={mission} sim={sim} critter={save.critter} critterName={displayName} trail={trail} stepLabel={stepLabel} />
+          {clearedNow && (
+            <div className="success-banner" role="status">
+              <p className="success-title">{displayName} made it</p>
+              <p>
+                {earnedNow
+                  ? `Every block ran in order. ${STARS_PER_CLEAR} stars added.`
+                  : "The path worked again. Stars for this lesson were already counted."}
+              </p>
+              <div className="success-actions">
+                <button type="button" className="btn btn-quiet" onClick={resetBoard}>
+                  Run it again
                 </button>
-              )}
-            </div>
-          </div>
-        )}
-      </section>
-
-      <section className="learn-code card-panel">
-        {locked ? (
-          <div className="lock-copy">
-            <p className="kicker">Club lesson</p>
-            <h2>This lesson is in the membership</h2>
-            <p>
-              Free lessons stay open. Loop lessons (Repeat blocks) open for 30 days when a parent records a bKash, Nagad, or Eastern
-              Bank payment.
-            </p>
-            <Link href="/join" className="btn btn-teal">
-              See membership
-            </Link>
-          </div>
-        ) : (
-          <>
-            <header className="panel-head">
-              <div>
-                <p className="kicker">Your code</p>
-                <h2>{mission.blurb}</h2>
+                {nextId && (
+                  <button type="button" className="btn btn-teal" onClick={() => setMissionId(nextId)}>
+                    Next lesson
+                  </button>
+                )}
               </div>
-            </header>
-            <Bench
-              loops={mission.loops}
-              program={program}
-              setProgram={setProgram}
-              target={target}
-              setTarget={setTarget}
-              disabled={running}
-            />
-            <div className="run-row">
-              <button type="button" className="btn btn-teal" onClick={() => void run()} disabled={running || program.length === 0}>
-                {running ? "Running…" : "Run code"}
-              </button>
-              <button type="button" className="btn btn-quiet" onClick={resetBoard} disabled={running}>
-                Reset
-              </button>
             </div>
-            <details className="parent-key hint-key">
-              <summary>Need a hint?</summary>
-              <p>{mission.hint}</p>
-            </details>
-          </>
-        )}
-      </section>
+          )}
+        </section>
+
+        <section className="learn-code card-panel">
+          {locked ? (
+            <div className="lock-copy">
+              <p className="kicker">Club lesson</p>
+              <h2>This lesson is in the membership</h2>
+              <p>
+                Free lessons stay open. Loop lessons open for 30 days when a parent records a bKash, Nagad, or Eastern Bank payment.
+              </p>
+              <Link href="/join" className="btn btn-teal">
+                See membership
+              </Link>
+            </div>
+          ) : (
+            <>
+              <header className="panel-head">
+                <div>
+                  <p className="kicker">Your code</p>
+                  <h2>{mission.blurb}</h2>
+                </div>
+              </header>
+              <Bench
+                loops={mission.loops}
+                program={program}
+                setProgram={setProgram}
+                target={target}
+                setTarget={setTarget}
+                disabled={running}
+              />
+              <div className="run-row">
+                <button type="button" className="btn btn-teal" onClick={() => void run()} disabled={running || program.length === 0}>
+                  {running ? "Running…" : "Run code"}
+                </button>
+                <button type="button" className="btn btn-quiet" onClick={resetBoard} disabled={running}>
+                  Reset
+                </button>
+              </div>
+              <details className="parent-key hint-key">
+                <summary>Need a hint?</summary>
+                <p>{mission.hint}</p>
+              </details>
+            </>
+          )}
+        </section>
+      </div>
     </div>
   );
 }
