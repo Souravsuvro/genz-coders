@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { Save } from "@/lib/academy";
 import { CritterMark } from "@/components/Critter";
+import { ProgressTrack } from "@/components/ProgressTrack";
 
 const LINKS = [
   { href: "/learn", label: "Learn" },
@@ -51,6 +52,9 @@ export function Shell({
           )}
         </div>
       </header>
+      <div className="progress-strip">
+        <ProgressTrack save={save} compact />
+      </div>
       <main className="academy-main">{children}</main>
     </div>
   );
