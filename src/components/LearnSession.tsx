@@ -11,7 +11,9 @@ import {
   expand,
   freshSim,
   hasClub,
+  MISSIONS,
   missionById,
+  nextMissionId,
   type MissionId,
   type Save,
   type Sim,
@@ -33,6 +35,7 @@ export function LearnSession({ save, setSave }: { save: Save; setSave: (s: Save)
   const critter = CRITTERS.find((c) => c.id === save.critter) ?? CRITTERS[0];
   const displayName = save.name.trim() || critter.name;
   const locked = mission.club && !hasClub(save);
+  const nextId = nextMissionId(missionId);
 
   useEffect(() => {
     setProgram([]);
@@ -104,14 +107,22 @@ export function LearnSession({ save, setSave }: { save: Save; setSave: (s: Save)
   return (
     <div className="learn-layout">
       <aside className="mission-switch" aria-label="Missions">
-        {(["m1", "m2"] as MissionId[]).map((id) => {
-          const m = missionById(id);
-          const on = id === missionId;
+        {MISSIONS.map((m) => {
+          const on = m.id === missionId;
+          const done = save.cleared.includes(m.id);
           return (
-            <button key={id} type="button" className={on ? "mission-card is-on" : "mission-card"} onClick={() => setMissionId(id)}>
-              <span className="mission-kicker">{m.level}</span>
+            <button
+              key={m.id}
+              type="button"
+              className={on ? "mission-card is-on" : "mission-card"}
+              onClick={() => setMissionId(m.id)}
+            >
+              <span className="mission-kicker">
+                {m.club ? "Club" : "Free"} · {m.level}
+                {done ? " · ★" : ""}
+              </span>
               <span className="mission-title">{m.title}</span>
-              <span className="mission-blurb">{m.club ? "Club lesson" : "Free lesson"}</span>
+              <span className="mission-blurb">{m.blurb}</span>
             </button>
           );
         })}
@@ -140,8 +151,8 @@ export function LearnSession({ save, setSave }: { save: Save; setSave: (s: Save)
               <button type="button" className="btn btn-quiet" onClick={resetBoard}>
                 Run it again
               </button>
-              {mission.id === "m1" && (
-                <button type="button" className="btn btn-teal" onClick={() => setMissionId("m2")}>
+              {nextId && (
+                <button type="button" className="btn btn-teal" onClick={() => setMissionId(nextId)}>
                   Next lesson
                 </button>
               )}
@@ -154,9 +165,10 @@ export function LearnSession({ save, setSave }: { save: Save; setSave: (s: Save)
         {locked ? (
           <div className="lock-copy">
             <p className="kicker">Club lesson</p>
-            <h2>Loops live in the membership</h2>
+            <h2>This lesson is in the membership</h2>
             <p>
-              Mission 1 stays free. Loop the meadow opens for 30 days when a parent records a bKash, Nagad, or Eastern Bank payment.
+              Free lessons stay open. Loop lessons (Repeat blocks) open for 30 days when a parent records a bKash, Nagad, or Eastern
+              Bank payment.
             </p>
             <Link href="/join" className="btn btn-teal">
               See membership
