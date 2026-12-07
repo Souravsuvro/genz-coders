@@ -6,11 +6,11 @@ import { useSave } from "@/components/useSave";
 import { CRITTERS } from "@/lib/academy";
 
 export default function LearnPage() {
-  const { save, setSave, toggleMute, ready } = useSave();
+  const { save, setSave, toggleMute, writeError, ready } = useSave();
   const critterName = CRITTERS.find((c) => c.id === save.critter)?.name ?? "Critter";
 
   return (
-    <Shell save={save} onToggleMute={toggleMute}>
+    <Shell save={save} onToggleMute={toggleMute} writeError={writeError}>
       <div className="name-row">
         <label htmlFor="critter-name">Critter name</label>
         <input
