@@ -16,10 +16,12 @@ const LINKS = [
 export function Shell({
   save,
   onToggleMute,
+  writeError = null,
   children,
 }: {
   save: Save;
   onToggleMute?: () => void;
+  writeError?: string | null;
   children: ReactNode;
 }) {
   const path = usePathname();
@@ -53,7 +55,7 @@ export function Shell({
         </div>
       </header>
       <div className="progress-strip">
-        <ProgressTrack save={save} compact />
+        <ProgressTrack save={save} compact writeError={writeError} />
       </div>
       <main className="academy-main">{children}</main>
     </div>
