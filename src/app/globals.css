@@ -1,0 +1,52 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #f0f9ff;
+  --foreground: #0f172a;
+  --primary: #8b5cf6;
+  --primary-dark: #7c3aed;
+  --accent: #f59e0b;
+  --success: #10b981;
+  --danger: #ef4444;
+  --card: #ffffff;
+  --muted: #64748b;
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: var(--font-nunito), system-ui, sans-serif;
+}
+
+h1, h2, h3, .font-display {
+  font-family: var(--font-fredoka), var(--font-nunito), system-ui, sans-serif;
+}
+
+/* Soft, playful buttons */
+.btn-primary {
+  @apply inline-flex items-center justify-center gap-2 rounded-2xl bg-violet-500 px-6 py-3 text-lg font-bold text-white shadow-lg shadow-violet-300 transition-all hover:bg-violet-600 hover:scale-105 active:scale-95;
+}
+
+.btn-secondary {
+  @apply inline-flex items-center justify-center gap-2 rounded-2xl bg-amber-400 px-6 py-3 text-lg font-bold text-amber-900 shadow-lg shadow-amber-200 transition-all hover:bg-amber-500 hover:scale-105 active:scale-95;
+}
+
+.btn-ghost {
+  @apply inline-flex items-center justify-center gap-2 rounded-2xl border-2 border-violet-200 bg-white px-5 py-2.5 text-base font-semibold text-violet-700 transition-all hover:bg-violet-50 hover:border-violet-300;
+}
+
+/* Cards */
+.card {
+  @apply rounded-3xl bg-white p-6 shadow-xl shadow-slate-200/60 border border-slate-100;
+}
+
+/* Soft gradient backgrounds */
+.bg-playful {
+  background: linear-gradient(135deg, #e0f2fe 0%, #f3e8ff 50%, #fef3c7 100%);
+}
+
+.bg-hero {
+  background: linear-gradient(160deg, #c4b5fd 0%, #93c5fd 40%, #fde68a 100%);
+}
