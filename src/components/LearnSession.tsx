@@ -1,0 +1,198 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
+import { Bench } from "@/components/Bench";
+import { Stage } from "@/components/Stage";
+import { playCue, unlockAudio } from "@/lib/audio";
+import {
+  apply,
+  CRITTERS,
+  expand,
+  freshSim,
+  hasClub,
+  missionById,
+  type MissionId,
+  type Save,
+  type Sim,
+  type Step,
+} from "@/lib/academy";
+
+export function LearnSession({ save, setSave }: { save: Save; setSave: (s: Save) => void }) {
+  const [missionId, setMissionId] = useState<MissionId>("m1");
+  const mission = missionById(missionId);
+  const [program, setProgram] = useState<Step[]>([]);
+  const [target, setTarget] = useState("main");
+  const [sim, setSim] = useState<Sim>(() => freshSim(mission));
+  const [trail, setTrail] = useState<string[]>([]);
+  const [stepLabel, setStepLabel] = useState("");
+  const [running, setRunning] = useState(false);
+  const [clearedNow, setClearedNow] = useState(false);
+  const [earnedNow, setEarnedNow] = useState(false);
+  const cancel = useRef(false);
+  const critter = CRITTERS.find((c) => c.id === save.critter) ?? CRITTERS[0];
+  const displayName = save.name.trim() || critter.name;
+  const locked = mission.club && !hasClub(save);
+
+  useEffect(() => {
+    setProgram([]);
+    setTarget("main");
+    setSim(freshSim(missionById(missionId)));
+    setTrail([]);
+    setStepLabel("");
+    setClearedNow(false);
+    setEarnedNow(false);
+    cancel.current = true;
+    setRunning(false);
+  }, [missionId]);
+
+  function resetBoard() {
+    cancel.current = true;
+    setRunning(false);
+    setClearedNow(false);
+    setEarnedNow(false);
+    setStepLabel("");
+    setTrail([]);
+    setSim(freshSim(mission));
+  }
+
+  async function run() {
+    if (running || program.length === 0) return;
+    unlockAudio();
+    playCue("tap", save.muted);
+    cancel.current = false;
+    setClearedNow(false);
+    setEarnedNow(false);
+    setRunning(true);
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const wait = reduced ? 90 : 420;
+    let cursor = freshSim(mission);
+    setSim(cursor);
+    setTrail([`${cursor.x},${cursor.y}`]);
+    const actions = expand(program);
+    setStepLabel(actions.length ? `Step 0 of ${actions.length}` : "");
+    for (let i = 0; i < actions.length; i++) {
+      const action = actions[i];
+      if (cancel.current) break;
+      await new Promise((r) => setTimeout(r, wait));
+      if (cancel.current) break;
+      cursor = apply(cursor, action, mission.cols, mission.rows);
+      setSim(cursor);
+      setTrail((prev) => [...prev, `${cursor.x},${cursor.y}`]);
+      setStepLabel(`Step ${i + 1} of ${actions.length}`);
+      if (cursor.bumped) playCue("bump", save.muted);
+      else if (action === "collect" && (cursor.message.startsWith("Star") || cursor.success)) playCue("star", save.muted);
+      else if (action === "forward") playCue("move", save.muted);
+      else if (action === "left" || action === "right") playCue("turn", save.muted);
+      if (cursor.success) break;
+    }
+    if (!cancel.current && cursor.success) {
+      playCue("win", save.muted);
+      const first = !save.cleared.includes(mission.id);
+      setEarnedNow(first);
+      setClearedNow(true);
+      setStepLabel("Lesson complete");
+      if (first) {
+        setSave({ ...save, stars: save.stars + 3, cleared: [...save.cleared, mission.id] });
+      }
+    } else if (!cancel.current) {
+      setStepLabel("");
+    }
+    setRunning(false);
+  }
+
+  return (
+    <div className="learn-layout">
+      <aside className="mission-switch" aria-label="Missions">
+        {(["m1", "m2"] as MissionId[]).map((id) => {
+          const m = missionById(id);
+          const on = id === missionId;
+          return (
+            <button key={id} type="button" className={on ? "mission-card is-on" : "mission-card"} onClick={() => setMissionId(id)}>
+              <span className="mission-kicker">{m.level}</span>
+              <span className="mission-title">{m.title}</span>
+              <span className="mission-blurb">{m.club ? "Club lesson" : "Free lesson"}</span>
+            </button>
+          );
+        })}
+      </aside>
+
+      <section className="learn-stage card-panel">
+        <header className="panel-head">
+          <div>
+            <p className="kicker">{mission.level}</p>
+            <h1>{mission.title}</h1>
+          </div>
+          <p className="collected">
+            {sim.collected} / {mission.stars.length} stars
+          </p>
+        </header>
+        <Stage mission={mission} sim={sim} critter={save.critter} critterName={displayName} trail={trail} stepLabel={stepLabel} />
+        {clearedNow && (
+          <div className="success-banner" role="status">
+            <p className="success-title">{displayName} made it</p>
+            <p>
+              {earnedNow
+                ? "Every block ran in order. Three stars added."
+                : "The path worked again. Stars for this lesson were already counted."}
+            </p>
+            <div className="success-actions">
+              <button type="button" className="btn btn-quiet" onClick={resetBoard}>
+                Run it again
+              </button>
+              {mission.id === "m1" && (
+                <button type="button" className="btn btn-teal" onClick={() => setMissionId("m2")}>
+                  Next lesson
+                </button>
+              )}
+            </div>
+          </div>
+        )}
+      </section>
+
+      <section className="learn-code card-panel">
+        {locked ? (
+          <div className="lock-copy">
+            <p className="kicker">Club lesson</p>
+            <h2>Loops live in the membership</h2>
+            <p>
+              Mission 1 stays free. Loop the meadow opens for 30 days when a parent records a bKash, Nagad, or Eastern Bank payment.
+            </p>
+            <Link href="/join" className="btn btn-teal">
+              See membership
+            </Link>
+          </div>
+        ) : (
+          <>
+            <header className="panel-head">
+              <div>
+                <p className="kicker">Your code</p>
+                <h2>{mission.blurb}</h2>
+              </div>
+            </header>
+            <Bench
+              loops={mission.loops}
+              program={program}
+              setProgram={setProgram}
+              target={target}
+              setTarget={setTarget}
+              disabled={running}
+            />
+            <div className="run-row">
+              <button type="button" className="btn btn-teal" onClick={() => void run()} disabled={running || program.length === 0}>
+                {running ? "Running…" : "Run code"}
+              </button>
+              <button type="button" className="btn btn-quiet" onClick={resetBoard} disabled={running}>
+                Reset
+              </button>
+            </div>
+            <details className="parent-key hint-key">
+              <summary>Need a hint?</summary>
+              <p>{mission.hint}</p>
+            </details>
+          </>
+        )}
+      </section>
+    </div>
+  );
+}
