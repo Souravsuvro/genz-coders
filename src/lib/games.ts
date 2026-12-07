@@ -1,0 +1,49 @@
+export type GameId = "pattern" | "bug" | "path";
+
+export type GameMeta = {
+  id: GameId;
+  title: string;
+  skill: string;
+  ages: string;
+  blurb: string;
+  emoji: string;
+  href: string;
+  free: true;
+};
+
+export const GAMES: GameMeta[] = [
+  {
+    id: "pattern",
+    title: "Pattern Echo",
+    skill: "Sequences",
+    ages: "6–10",
+    blurb: "Watch the lights, then tap the same order. Builds memory for step-by-step code.",
+    emoji: "🌈",
+    href: "/games/pattern",
+    free: true,
+  },
+  {
+    id: "bug",
+    title: "Fix the Bug",
+    skill: "Debugging",
+    ages: "7–12",
+    blurb: "A tiny program is wrong. Pick the block that fixes it — just like real coders.",
+    emoji: "🐛",
+    href: "/games/bug",
+    free: true,
+  },
+  {
+    id: "path",
+    title: "Path Puzzle",
+    skill: "Planning",
+    ages: "6–12",
+    blurb: "Put the steps in the right order so the critter reaches the star.",
+    emoji: "🗺️",
+    href: "/games/path",
+    free: true,
+  },
+];
+
+export function gameById(id: string): GameMeta | undefined {
+  return GAMES.find((g) => g.id === id);
+}
