@@ -93,7 +93,7 @@ export function createRuntime(
     },
     async turnRight() {
       const next = turnRight(getState());
-      setState(temp);
+      setState(next);
       await wait();
     },
     async collectStar() {
