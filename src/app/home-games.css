@@ -1,0 +1,51 @@
+/* Home redesign */
+.home-hero{position:relative;display:grid;gap:1.25rem;margin-bottom:1.25rem}
+.home-hero-glow{pointer-events:none;position:absolute;inset:-10% -5% auto;height:70%;background:radial-gradient(ellipse at 20% 30%,color-mix(in srgb,var(--color-gold) 35%,transparent),transparent 55%),radial-gradient(ellipse at 80% 20%,color-mix(in srgb,var(--color-teal) 28%,transparent),transparent 50%);z-index:0}
+.home-hero-copy,.home-hero-stage{position:relative;z-index:1}
+.home-hero-copy h1{font-family:var(--font-display);font-size:clamp(2.4rem,7vw,3.8rem);line-height:1.02;letter-spacing:.02em;margin:.35rem 0 .75rem;max-width:14ch}
+.home-hero-accent{color:var(--color-teal)}
+.pill-tag{display:inline-flex;margin:0;padding:.35rem .75rem;border-radius:999px;background:color-mix(in srgb,var(--color-teal) 12%,var(--color-card));color:var(--color-teal-deep);font-size:.78rem;font-weight:800;letter-spacing:.04em}
+.btn-lg{min-height:52px;padding-left:1.25rem;padding-right:1.25rem;font-size:1.05rem}
+.hero-bullets{display:flex;flex-wrap:wrap;gap:.5rem 1rem;margin:1rem 0 0;padding:0;list-style:none;font-weight:800;font-size:.9rem;color:var(--color-muted)}
+.hero-bullets li::before{content:"★ ";color:var(--color-gold)}
+.home-hero-stage{display:grid;justify-items:center;text-align:center;gap:.4rem;padding:1.25rem}
+.hero-stage-badge{font-size:.75rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--color-teal)}
+.home-section{margin-top:2.25rem}
+.section-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:.75rem;margin-bottom:1rem}
+.section-head h2{font-family:var(--font-display);margin:.2rem 0;letter-spacing:.02em}
+.section-sub{margin:.25rem 0 0;color:var(--color-muted);max-width:36rem}
+.steps-bright li{display:grid;grid-template-columns:auto 1fr;gap:.85rem;align-items:start}
+.step-num{display:grid;place-items:center;width:2.25rem;height:2.25rem;border-radius:50%;background:var(--color-teal);color:var(--color-card);font-weight:800;font-family:var(--font-display)}
+.home-cta{margin-top:2.25rem;display:grid;gap:1rem;background:linear-gradient(135deg,color-mix(in srgb,var(--color-gold) 18%,var(--color-card)),var(--color-card))}
+.lesson-preview{margin-top:.25rem}
+.games-hero{margin-bottom:1.25rem}
+.games-grid{display:grid;gap:1rem}
+.game-card{display:grid;gap:.35rem;align-content:start}
+.game-card h2,.game-card h3{font-family:var(--font-display);margin:.15rem 0;letter-spacing:.02em}
+.game-card-link{text-decoration:none;color:inherit;transition:transform .15s ease,box-shadow .15s ease}
+.game-card-link:hover{transform:translateY(-2px);box-shadow:0 8px 24px color-mix(in srgb,var(--color-ink) 8%,transparent)}
+.game-emoji{font-size:2rem;line-height:1}
+.games-foot{margin-top:1.25rem}
+.game-page{display:grid;gap:.75rem;max-width:640px}
+.game-page h1{font-family:var(--font-display);margin:.15rem 0;letter-spacing:.02em}
+.game-stats{display:flex;flex-wrap:wrap;gap:.5rem 1rem;font-weight:800;color:var(--color-teal-deep)}
+.pad-grid{display:grid;grid-template-columns:1fr 1fr;gap:.65rem;max-width:360px}
+.pad{min-height:88px;border:0;border-radius:1.1rem;font-weight:800;font-size:1.05rem;font-family:inherit;color:var(--color-ink);transition:transform .12s ease,filter .12s ease}
+.pad:disabled{opacity:.85}.pad.is-lit{transform:scale(1.04);filter:brightness(1.12)}
+.pad-teal{background:color-mix(in srgb,var(--color-teal) 55%,white)}
+.pad-gold{background:color-mix(in srgb,var(--color-gold) 65%,white)}
+.pad-rose{background:#f0b7c4}.pad-sky{background:#a8d4f0}
+.choice-col{display:grid;gap:.5rem}
+.choice-btn{text-align:left;min-height:48px;padding:.65rem .9rem;border-radius:.9rem;border:1px solid var(--color-line);background:var(--color-card);font-weight:800;font-family:inherit;color:var(--color-ink)}
+.choice-btn.is-good{border-color:var(--color-teal);background:color-mix(in srgb,var(--color-teal) 12%,var(--color-card))}
+.choice-btn.is-bad{border-color:#c45c5c;background:color-mix(in srgb,#c45c5c 10%,var(--color-card))}
+.bug-steps{margin:.35rem 0 0;padding-left:1.2rem;font-weight:800}
+.path-cols{display:grid;gap:1rem}
+.form-ok{font-weight:800;color:var(--color-teal-deep)}
+.success-banner.is-soft{background:color-mix(in srgb,var(--color-line) 50%,var(--color-card));color:var(--color-ink)}
+@media(min-width:900px){
+  .home-hero{grid-template-columns:1.25fr .85fr;align-items:center}
+  .games-grid{grid-template-columns:repeat(3,1fr)}
+  .path-cols{grid-template-columns:1fr 1fr}
+  .home-cta{grid-template-columns:1.4fr auto;align-items:center}
+}
