@@ -1,3 +1,7 @@
+import { MISSIONS, STARS_PER_CLEAR, type Mission, type MissionId } from "./missions";
+export type { Mission, MissionId } from "./missions";
+export { MISSIONS, STARS_PER_CLEAR } from "./missions";
+
 export type CritterId = "fox" | "panda" | "nimbus" | "ember";
 export type Dir = 0 | 1 | 2 | 3;
 export type Action = "forward" | "left" | "right" | "collect";
@@ -8,25 +12,6 @@ export type Step =
   | { id: string; kind: "repeat"; times: number; body: Step[] };
 
 export type Star = { x: number; y: number };
-export type MissionId = "m1" | "m2" | "m3" | "m4" | "m5" | "m6";
-
-export type Mission = {
-  id: MissionId;
-  title: string;
-  level: string;
-  blurb: string;
-  goal: string;
-  cols: number;
-  rows: number;
-  startX: number;
-  startY: number;
-  startDir: Dir;
-  stars: Star[];
-  loops: boolean;
-  club: boolean;
-  hint: string;
-};
-
 export type Sim = {
   x: number;
   y: number;
@@ -66,123 +51,6 @@ export const CRITTERS: { id: CritterId; name: string; trait: string }[] = [
   { id: "panda", name: "Bamboo", trait: "Calm planner" },
   { id: "nimbus", name: "Nimbus", trait: "Looks ahead" },
   { id: "ember", name: "Ember", trait: "Loves loops" },
-];
-
-/** Lesson path (display order): free m1→m3→m4, club m2→m5→m6 */
-export const MISSIONS: Mission[] = [
-  {
-    id: "m1",
-    title: "First steps",
-    level: "Ages 6–8",
-    blurb: "Walk in a straight line and pick up one star.",
-    goal: "Stand on the star, then collect it.",
-    cols: 5,
-    rows: 5,
-    startX: 2,
-    startY: 4,
-    startDir: 0,
-    stars: [{ x: 2, y: 1 }],
-    loops: false,
-    club: false,
-    hint: "Three moves forward, then Collect star.",
-  },
-  {
-    id: "m3",
-    title: "Turn the corner",
-    level: "Ages 6–8",
-    blurb: "The star is not straight ahead. Turn, then walk.",
-    goal: "Turn once, walk to the star, collect it.",
-    cols: 5,
-    rows: 5,
-    startX: 1,
-    startY: 4,
-    startDir: 0,
-    stars: [{ x: 3, y: 2 }],
-    loops: false,
-    club: false,
-    hint: "Move forward ×2, Turn right, Move forward ×2, Collect star.",
-  },
-  {
-    id: "m4",
-    title: "Two star trail",
-    level: "Ages 8–10",
-    blurb: "Collect both stars. Order matters — plan the path first.",
-    goal: "Collect every star on the path.",
-    cols: 6,
-    rows: 5,
-    startX: 0,
-    startY: 4,
-    startDir: 1,
-    stars: [
-      { x: 2, y: 4 },
-      { x: 2, y: 1 },
-    ],
-    loops: false,
-    club: false,
-    hint: "Move forward ×2, Collect, Turn left, Move forward ×3, Collect.",
-  },
-  {
-    id: "m2",
-    title: "Loop the meadow",
-    level: "Ages 8–12",
-    blurb: "Three stars. A loop is shorter than tapping Move again and again.",
-    goal: "Collect every star. Repeat blocks count.",
-    cols: 6,
-    rows: 5,
-    startX: 0,
-    startY: 4,
-    startDir: 1,
-    stars: [
-      { x: 3, y: 4 },
-      { x: 3, y: 1 },
-      { x: 5, y: 1 },
-    ],
-    loops: true,
-    club: true,
-    hint: "Repeat Move 3 times, collect, turn left, repeat Move 3 times, collect, turn right, repeat Move 2 times, collect.",
-  },
-  {
-    id: "m5",
-    title: "Zigzag meadow",
-    level: "Ages 8–12",
-    blurb: "Four stars in a zigzag. Use Repeat for the long stretches.",
-    goal: "Collect all four stars.",
-    cols: 7,
-    rows: 5,
-    startX: 0,
-    startY: 4,
-    startDir: 1,
-    stars: [
-      { x: 2, y: 4 },
-      { x: 2, y: 1 },
-      { x: 5, y: 1 },
-      { x: 5, y: 4 },
-    ],
-    loops: true,
-    club: true,
-    hint: "Repeat Move 2×, collect, turn left, Repeat Move 3×, collect, turn right, Repeat Move 3×, collect, turn right, Repeat Move 3×, collect.",
-  },
-  {
-    id: "m6",
-    title: "Box path",
-    level: "Ages 10–12",
-    blurb: "Four corner stars. One Repeat pattern can walk a whole side.",
-    goal: "Collect every corner star.",
-    cols: 5,
-    rows: 5,
-    startX: 0,
-    startY: 4,
-    startDir: 0,
-    stars: [
-      { x: 0, y: 0 },
-      { x: 4, y: 0 },
-      { x: 4, y: 4 },
-      { x: 0, y: 4 },
-    ],
-    loops: true,
-    club: true,
-    hint: "For each side: Repeat Move 4×, Collect, Turn right. Do that pattern four times.",
-  },
 ];
 
 const KEY = "genz-coders-save-v1";
@@ -245,6 +113,40 @@ export function nextMissionId(id: MissionId): MissionId | null {
   return MISSIONS[i + 1].id;
 }
 
+export type ProgressStats = {
+  total: number;
+  done: number;
+  pct: number;
+  freeTotal: number;
+  freeDone: number;
+  clubTotal: number;
+  clubDone: number;
+  stars: number;
+  maxStars: number;
+};
+
+export function progressStats(save: Save): ProgressStats {
+  const valid = new Set(MISSIONS.map((m) => m.id));
+  const cleared = save.cleared.filter((id) => valid.has(id));
+  const free = MISSIONS.filter((m) => !m.club);
+  const club = MISSIONS.filter((m) => m.club);
+  const freeDone = free.filter((m) => cleared.includes(m.id)).length;
+  const clubDone = club.filter((m) => cleared.includes(m.id)).length;
+  const done = cleared.length;
+  const total = MISSIONS.length;
+  return {
+    total,
+    done,
+    pct: total === 0 ? 0 : Math.round((done / total) * 100),
+    freeTotal: free.length,
+    freeDone,
+    clubTotal: club.length,
+    clubDone,
+    stars: save.stars,
+    maxStars: total * STARS_PER_CLEAR,
+  };
+}
+
 export function freshSim(m: Mission): Sim {
   return {
     x: m.startX,
@@ -293,7 +195,7 @@ export function apply(sim: Sim, action: Action, cols: number, rows: number): Sim
   };
 }
 
-export function expand(steps: Step[], cap = 64): Action[] {
+export function expand(steps: Step[], cap = 80): Action[] {
   const out: Action[] = [];
   const walk = (list: Step[]) => {
     for (const step of list) {
