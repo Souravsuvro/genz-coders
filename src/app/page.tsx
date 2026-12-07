@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { Shell } from "@/components/Shell";
 import { CritterMark } from "@/components/Critter";
+import { ProgressTrack } from "@/components/ProgressTrack";
 import { useSave } from "@/components/useSave";
 import { CRITTERS, MISSIONS, PRICE_BDT, type CritterId } from "@/lib/academy";
 
@@ -53,6 +54,8 @@ export default function Home() {
         </div>
       </section>
 
+      <ProgressTrack save={save} />
+
       <section className="band">
         <h2>How a lesson works</h2>
         <ol className="steps">
@@ -93,7 +96,7 @@ export default function Home() {
         <article className="card-panel lesson-card lesson-price">
           <p className="kicker">Monthly</p>
           <h3>{PRICE_BDT} BDT</h3>
-          <p>One child. Three free lessons. Loop lessons and harder paths are in the club.</p>
+          <p>One child. Six free lessons. Loop paths and the grand tour are in the club.</p>
           <Link href="/join" className="btn btn-gold">
             Pay with bKash or Nagad
           </Link>
