@@ -8,9 +8,10 @@ import { CritterMark } from "@/components/Critter";
 import { ProgressTrack } from "@/components/ProgressTrack";
 
 const LINKS = [
+  { href: "/games", label: "Games" },
   { href: "/learn", label: "Learn" },
   { href: "/guide", label: "Guide" },
-  { href: "/join", label: "Membership" },
+  { href: "/join", label: "Club" },
 ] as const;
 
 export function Shell({
@@ -35,7 +36,7 @@ export function Shell({
         </Link>
         <nav className="academy-nav" aria-label="Main">
           {LINKS.map((item) => {
-            const on = path === item.href;
+            const on = path === item.href || (item.href !== "/" && path.startsWith(item.href + "/"));
             return (
               <Link key={item.href} href={item.href} className={on ? "nav-link is-on" : "nav-link"} aria-current={on ? "page" : undefined}>
                 {item.label}
