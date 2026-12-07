@@ -1,0 +1,57 @@
+"use client";
+
+import type { ReactNode } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import type { Save } from "@/lib/academy";
+import { CritterMark } from "@/components/Critter";
+
+const LINKS = [
+  { href: "/learn", label: "Learn" },
+  { href: "/guide", label: "Guide" },
+  { href: "/join", label: "Membership" },
+] as const;
+
+export function Shell({
+  save,
+  onToggleMute,
+  children,
+}: {
+  save: Save;
+  onToggleMute?: () => void;
+  children: ReactNode;
+}) {
+  const path = usePathname();
+
+  return (
+    <div className="academy">
+      <header className="academy-bar">
+        <Link href="/" className="brand">
+          <CritterMark id={save.critter} size="sm" />
+          <span>GENZ CODERS</span>
+        </Link>
+        <nav className="academy-nav" aria-label="Main">
+          {LINKS.map((item) => {
+            const on = path === item.href;
+            return (
+              <Link key={item.href} href={item.href} className={on ? "nav-link is-on" : "nav-link"} aria-current={on ? "page" : undefined}>
+                {item.label}
+              </Link>
+            );
+          })}
+        </nav>
+        <div className="bar-meta">
+          <span className="star-pill" title="Stars earned">
+            ★ {save.stars}
+          </span>
+          {onToggleMute && (
+            <button type="button" className="icon-btn" onClick={onToggleMute} aria-label={save.muted ? "Unmute sounds" : "Mute sounds"}>
+              {save.muted ? "🔇" : "🔊"}
+            </button>
+          )}
+        </div>
+      </header>
+      <main className="academy-main">{children}</main>
+    </div>
+  );
+}
