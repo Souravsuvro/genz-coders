@@ -47,30 +47,50 @@ export default function GuidePage() {
             </tr>
             <tr>
               <td>Repeat</td>
-              <td>Club lesson. Runs the blocks inside it 1 to 8 times. Loops do not nest.</td>
+              <td>Club lessons. Runs the blocks inside it 1 to 8 times. Loops do not nest.</td>
             </tr>
           </tbody>
         </table>
-        <p>Up and down arrows reorder blocks. A program stops after 48 steps so a huge loop cannot spin forever.</p>
+        <p>Up and down arrows reorder blocks. A program stops after 64 steps so a huge loop cannot spin forever.</p>
 
         <h2>Lessons</h2>
-        <h3>First steps — free</h3>
-        <p>Ages 6–8. A 5 by 5 meadow. The critter starts at the bottom, facing up. One star is three squares ahead.</p>
-        <h3>Loop the meadow — club</h3>
-        <p>Ages 8–12. A 6 by 5 meadow. Three stars. Repeat is the short way to walk a straight line.</p>
+        <h3>Free path</h3>
+        <p>
+          <strong>First steps</strong> — Ages 6–8. Walk straight, collect one star.
+        </p>
+        <p>
+          <strong>Turn the corner</strong> — Ages 6–8. Turn once, then walk to the star.
+        </p>
+        <p>
+          <strong>Two star trail</strong> — Ages 8–10. Collect two stars in order. No loops yet.
+        </p>
+        <h3>Club path</h3>
+        <p>
+          <strong>Loop the meadow</strong> — Ages 8–12. Three stars. Use Repeat.
+        </p>
+        <p>
+          <strong>Zigzag meadow</strong> — Ages 8–12. Four stars in a zigzag with loops.
+        </p>
+        <p>
+          <strong>Box path</strong> — Ages 10–12. Four corner stars. Pattern + Repeat.
+        </p>
         <details className="parent-key">
           <summary>Parent answer key</summary>
-          <p>First steps: Move forward ×3, Collect star.</p>
+          <p>First steps: Move forward ×3, Collect.</p>
+          <p>Turn the corner: Move ×2, Turn right, Move ×2, Collect.</p>
+          <p>Two star trail: Move ×2, Collect, Turn left, Move ×3, Collect.</p>
+          <p>Loop the meadow: Repeat 3 Move, Collect, Turn left, Repeat 3 Move, Collect, Turn right, Repeat 2 Move, Collect.</p>
           <p>
-            Loop the meadow: Repeat 3 (Move forward), Collect, Turn left, Repeat 3 (Move forward), Collect, Turn right, Repeat 2
-            (Move forward), Collect.
+            Zigzag: Repeat 2 Move, Collect, Turn left, Repeat 3 Move, Collect, Turn right, Repeat 3 Move, Collect, Turn right, Repeat 3
+            Move, Collect.
           </p>
+          <p>Box path: For each side — Repeat 4 Move, Collect, Turn right — four times.</p>
         </details>
 
         <h2>Membership</h2>
         <p>
-          {PRICE_BDT} BDT per month, one child, on the browser where the payment was recorded. Mission 1 is always free. A saved
-          transaction opens Mission 2 for {CLUB_DAYS} days.
+          {PRICE_BDT} BDT per month, one child, on the browser where the payment was recorded. Three free lessons always stay open. A
+          saved transaction opens club lessons for {CLUB_DAYS} days.
         </p>
         <ul className="plain-list">
           <li>bKash / Nagad personal: Send Money to {PAY_NUMBER}. Not Cash Out.</li>
@@ -87,9 +107,9 @@ export default function GuidePage() {
 
         <h2>Ages</h2>
         <ul className="plain-list">
-          <li>6–8: First steps, with a parent nearby for the first run.</li>
-          <li>8–10: Loop the meadow — talk about “do this three times” before Repeat.</li>
-          <li>10–12: Same loop lesson; write the steps in a sentence before tapping blocks.</li>
+          <li>6–8: First steps and Turn the corner, with a parent nearby for the first run.</li>
+          <li>8–10: Two star trail, then Loop the meadow — talk about “do this three times” before Repeat.</li>
+          <li>10–12: Zigzag and Box path; write the steps in a sentence before tapping blocks.</li>
         </ul>
       </article>
     </Shell>

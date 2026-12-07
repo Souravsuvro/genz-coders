@@ -25,7 +25,7 @@ export default function Home() {
           </p>
           <div className="hero-actions">
             <Link href="/learn" className="btn btn-teal">
-              Start the free lesson →
+              Start free lessons →
             </Link>
             <Link href="/join" className="btn btn-quiet">
               Membership · {PRICE_BDT} BDT
@@ -65,7 +65,7 @@ export default function Home() {
           <li>
             <div>
               <h3>2. Stack blocks</h3>
-              <p>Move, turn, collect. The club lesson adds Repeat.</p>
+              <p>Move, turn, collect. Club lessons add Repeat.</p>
             </div>
           </li>
           <li>
@@ -93,7 +93,7 @@ export default function Home() {
         <article className="card-panel lesson-card lesson-price">
           <p className="kicker">Monthly</p>
           <h3>{PRICE_BDT} BDT</h3>
-          <p>One child. Mission 1 stays free. Loops and later lessons are in the club.</p>
+          <p>One child. Three free lessons. Loop lessons and harder paths are in the club.</p>
           <Link href="/join" className="btn btn-gold">
             Pay with bKash or Nagad
           </Link>
