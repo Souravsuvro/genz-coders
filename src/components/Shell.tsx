@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import type { Save } from "@/lib/academy";
 import { CritterMark } from "@/components/Critter";
 import { ProgressTrack } from "@/components/ProgressTrack";
+import { authClient } from "@/lib/auth-client";
 import { SITE, mailtoHref, whatsappHref } from "@/lib/site";
 
 const LINKS = [
@@ -30,6 +31,7 @@ export function Shell({
   children: ReactNode;
 }) {
   const path = usePathname();
+  const { data: session } = authClient.useSession();
 
   return (
     <div className="academy">
@@ -47,6 +49,9 @@ export function Shell({
               </Link>
             );
           })}
+          <Link href="/login" className={path === "/login" ? "nav-link is-on" : "nav-link"}>
+            {session?.user ? "Account" : "Sign in"}
+          </Link>
         </nav>
         <div className="bar-meta">
           <span className="star-pill" title="Stars earned">

@@ -2,9 +2,15 @@ import { betterAuth } from "better-auth";
 import { nextCookies } from "better-auth/next-js";
 import { Pool } from "pg";
 
+/**
+ * Better Auth → Supabase Postgres.
+ * Tables: user, session, account, verification (see supabase/migrations/).
+ */
 function createPool() {
   const url = process.env.DATABASE_URL;
   if (!url) {
+    // Build / typecheck without env still needs a constructible module.
+    // Runtime requests that hit auth will fail clearly when URL is missing.
     return new Pool({ connectionString: "postgresql://invalid:invalid@127.0.0.1:1/invalid" });
   }
   return new Pool({
@@ -23,9 +29,10 @@ export const auth = betterAuth({
   emailAndPassword: {
     enabled: true,
     minPasswordLength: 8,
+    // Real reset email needs a mail provider (Resend free tier). UI still accepts the request.
   },
   session: {
-    expiresIn: 60 * 60 * 24 * 30,
+    expiresIn: 60 * 60 * 24 * 30, // 30 days
     updateAge: 60 * 60 * 24,
   },
   trustedOrigins: [

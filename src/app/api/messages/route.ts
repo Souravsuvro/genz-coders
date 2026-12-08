@@ -6,6 +6,11 @@ import { SITE } from "@/lib/site";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+/**
+ * Free server-stored inbox: messages land in Supabase table `parent_messages`.
+ * Read them in Supabase → Table Editor → parent_messages (sorted by created_at).
+ * Or open /inbox when signed in as the studio email.
+ */
 export async function POST(request: Request) {
   if (!isDatabaseConfigured()) {
     return NextResponse.json(
@@ -26,9 +31,17 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Invalid JSON body." }, { status: 400 });
   }
 
-  const parentName = String(body.parentName ?? "").trim().slice(0, 80);
-  const replyEmail = String(body.replyEmail ?? "").trim().toLowerCase().slice(0, 120);
-  const text = String(body.body ?? "").replace(/<[^>]*>/g, "").trim().slice(0, 2000);
+  const parentName = String(body.parentName ?? "")
+    .trim()
+    .slice(0, 80);
+  const replyEmail = String(body.replyEmail ?? "")
+    .trim()
+    .toLowerCase()
+    .slice(0, 120);
+  const text = String(body.body ?? "")
+    .replace(/<[^>]*>/g, "")
+    .trim()
+    .slice(0, 2000);
 
   if (parentName.length < 2) {
     return NextResponse.json({ error: "Please add a parent name." }, { status: 400 });
@@ -66,6 +79,7 @@ export async function GET() {
     return NextResponse.json({ error: "Sign in required." }, { status: 401 });
   }
 
+  // Only the studio inbox owner can list messages
   if (session.user.email.toLowerCase() !== SITE.email.toLowerCase()) {
     return NextResponse.json({ error: "Inbox is only available to the studio account." }, { status: 403 });
   }

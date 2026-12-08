@@ -1,6 +1,7 @@
 -- GENZ CODERS — run in Supabase SQL Editor (free tier)
 -- Dashboard → SQL → New query → paste → Run
 
+-- Better Auth core tables (public schema)
 create table if not exists "user" (
   id text primary key,
   name text not null,
@@ -51,6 +52,7 @@ create table if not exists "verification" (
   updated_at timestamptz default now()
 );
 
+-- Parent messages inbox (free server storage — read in Supabase Table Editor)
 create table if not exists parent_messages (
   id bigserial primary key,
   user_id text not null references "user" (id) on delete cascade,
@@ -65,6 +67,7 @@ create index if not exists parent_messages_user_idx on parent_messages (user_id)
 create index if not exists parent_messages_created_idx on parent_messages (created_at desc);
 create index if not exists parent_messages_inbox_idx on parent_messages (inbox);
 
+-- Optional: cloud lesson progress for signed-in parents
 create table if not exists learner_progress (
   user_id text primary key references "user" (id) on delete cascade,
   stars integer not null default 0,
@@ -75,9 +78,16 @@ create table if not exists learner_progress (
   updated_at timestamptz not null default now()
 );
 
+-- Helpful RLS off for service-role / direct Pool access from the Next.js server.
+-- The app uses the database password (server only), not the anon key.
 alter table "user" enable row level security;
 alter table "session" enable row level security;
 alter table "account" enable row level security;
 alter table "verification" enable row level security;
 alter table parent_messages enable row level security;
 alter table learner_progress enable row level security;
+
+-- Allow service role / table owner full access (Next.js uses connection string)
+-- Policies below are for safety if someone uses the anon key by mistake.
+drop policy if exists "service full user" on "user";
+-- No anon policies: only the server Pool (postgres role) should touch these tables.

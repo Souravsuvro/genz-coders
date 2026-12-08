@@ -16,6 +16,7 @@ export function getPool(): Pool {
   if (!pool) {
     pool = new Pool({
       connectionString: url,
+      // Supabase pooler + serverless: keep connections short-lived
       max: 5,
       idleTimeoutMillis: 10_000,
       connectionTimeoutMillis: 8_000,

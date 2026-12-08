@@ -5,46 +5,45 @@ Block-coding lessons for kids aged **6–12**. Stack move / turn / collect / rep
 **Product designer and developer:** Sourav Sarker Suvra  
 **Contact:** souravsuvra007@gmail.com · WhatsApp 01771963375
 
-## Product
+## Product routes
 
 | Route | Purpose |
 |-------|---------|
-| `/` | Landing, critter pick, free games showcase |
+| `/` | Landing + free games showcase |
 | `/games` | Pattern Echo, Fix the Bug, Path Puzzle |
-| `/learn` | 16 meadow missions (free + club) |
-| `/join` | Monthly membership · **499 BDT** via bKash, Nagad, or Eastern Bank |
-| `/guide` | Parent & kid documentation, answer key |
+| `/learn` | 16 meadow missions |
+| `/join` | Membership · 499 BDT |
+| `/guide` | Parent documentation |
+| `/login` | Parent sign-up / sign-in (Better Auth) |
+| `/contact` | Signed-in parent messages → Supabase inbox |
+| `/inbox` | Studio-only message reader |
 | `/about` | Studio bio |
-| `/contact` | Parent message form (opens mail to souravsuvra007@gmail.com) |
-| `/plan` | Scratch comparison + Doing now / Need for future |
+| `/plan` | Scratch gap + roadmap |
 
-### Membership
+## Auth + free inbox (Supabase)
 
-- Personal **bKash / Nagad**: Send Money to **01771963375** (not Cash Out).
-- **Eastern Bank PLC**: message that number for account name & number before transfer.
-- Never ask for PIN/OTP. Receipt stays in the browser (`localStorage`); club opens for **30 days** after a valid transaction ID (≥ 6 characters) is saved.
-- Free lessons and games never require payment.
+Parent accounts use **Better Auth** + **Supabase Postgres** (free tier).
 
-## Stack
+1. Create a Supabase project.
+2. Run `supabase/migrations/001_auth_and_inbox.sql` in the SQL Editor.
+3. Copy `.env.example` → `.env.local` and set `DATABASE_URL`, `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL`.
+4. `npm install && npm run dev`
 
-- Next.js 15 (App Router) · React 19 · TypeScript · CSS (Lilita One + Nunito)
+**Free inbox (no Resend required):** messages save to `parent_messages`. Read them in Supabase Table Editor or at `/inbox` when signed in as `souravsuvra007@gmail.com`.
 
-## Docs
-
-See [`docs/PRODUCT-ROADMAP.md`](docs/PRODUCT-ROADMAP.md) for the Scratch gap analysis and task lists.
+Full steps: [docs/SUPABASE-AUTH-SETUP.md](docs/SUPABASE-AUTH-SETUP.md)
 
 ## Local run
 
 ```bash
 npm install
+cp .env.example .env.local   # add Supabase + auth secrets
 npm run dev
 ```
 
-Open http://localhost:3000
+## Deploy (Vercel)
 
-## Deploy
-
-Connect this repo to Vercel. No database required for the current build (progress is local). Cloud accounts are on the roadmap.
+Set the same env vars on Vercel. Use the Supabase **transaction pooler** URI (port 6543) for serverless.
 
 ---
 
