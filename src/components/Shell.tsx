@@ -6,11 +6,15 @@ import { usePathname } from "next/navigation";
 import type { Save } from "@/lib/academy";
 import { CritterMark } from "@/components/Critter";
 import { ProgressTrack } from "@/components/ProgressTrack";
+import { SITE, mailtoHref, whatsappHref } from "@/lib/site";
 
 const LINKS = [
   { href: "/games", label: "Games" },
   { href: "/learn", label: "Learn" },
   { href: "/guide", label: "Guide" },
+  { href: "/plan", label: "Plan" },
+  { href: "/about", label: "Studio" },
+  { href: "/contact", label: "Contact" },
   { href: "/join", label: "Club" },
 ] as const;
 
@@ -59,6 +63,24 @@ export function Shell({
         <ProgressTrack save={save} compact writeError={writeError} />
       </div>
       <main className="academy-main">{children}</main>
+      <footer className="academy-foot">
+        <p>
+          Designed and built by{" "}
+          <Link href="/about" className="text-btn">
+            {SITE.author}
+          </Link>
+          , {SITE.role}.
+        </p>
+        <p>
+          <a href={whatsappHref} rel="noopener noreferrer" className="text-btn">
+            WhatsApp {SITE.whatsappDisplay}
+          </a>
+          {" · "}
+          <a href={mailtoHref} className="text-btn">
+            {SITE.email}
+          </a>
+        </p>
+      </footer>
     </div>
   );
 }
