@@ -96,6 +96,18 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="home-section maker-feature card-panel">
+        <div className="maker-feature-copy">
+          <p className="kicker">Watch it · Make it · Run it</p>
+          <h2>Get inspired, then build your own idea</h2>
+          <p className="section-sub">Explore short Scratch Team videos, free printable activities, and a brand-new dance coding challenge.</p>
+        </div>
+        <div className="hero-actions">
+          <Link href="/resources" className="btn btn-quiet">Browse learning resources</Link>
+          <Link href="/games/creature-lab" className="btn btn-gold">Code a creature dance</Link>
+        </div>
+      </section>
+
       <section className="home-section">
         <div className="section-head">
           <div>

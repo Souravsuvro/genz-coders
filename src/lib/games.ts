@@ -1,4 +1,4 @@
-export type GameId = "pattern" | "bug" | "path";
+export type GameId = "pattern" | "bug" | "path" | "creature-lab";
 
 export type GameMeta = {
   id: GameId;
@@ -40,6 +40,16 @@ export const GAMES: GameMeta[] = [
     blurb: "Put the steps in the right order so the critter reaches the star.",
     emoji: "🗺️",
     href: "/games/path",
+    free: true,
+  },
+  {
+    id: "creature-lab",
+    title: "Code a Creature Dance",
+    skill: "Creative coding",
+    ages: "6–12",
+    blurb: "Choose a character, build an action sequence, then run your tiny dance program.",
+    emoji: "🪩",
+    href: "/games/creature-lab",
     free: true,
   },
 ];

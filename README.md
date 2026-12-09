@@ -11,7 +11,9 @@ Block-coding lessons for kids aged **6–12**. Stack move / turn / collect / rep
 |-------|---------|
 | `/` | Landing + free games showcase |
 | `/games` | Pattern Echo, Fix the Bug, Path Puzzle |
+| `/games/creature-lab` | Code a Creature Dance — build and run an action sequence |
 | `/learn` | 16 meadow missions |
+| `/resources` | Age-filtered videos and free printable learning resources |
 | `/join` | Membership · 499 BDT |
 | `/guide` | Parent documentation |
 | `/login` | Parent sign-up / sign-in (Better Auth) |
