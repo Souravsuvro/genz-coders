@@ -12,6 +12,8 @@ import { SITE, mailtoHref, whatsappHref } from "@/lib/site";
 const LINKS = [
   { href: "/games", label: "Games" },
   { href: "/learn", label: "Learn" },
+  { href: "/resources", label: "Resources" },
+  { href: "/games/creature-lab", label: "Create" },
   { href: "/guide", label: "Guide" },
   { href: "/plan", label: "Plan" },
   { href: "/about", label: "Studio" },

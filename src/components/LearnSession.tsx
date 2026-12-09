@@ -22,7 +22,18 @@ import {
   type Step,
 } from "@/lib/academy";
 
+type AgeBand = "all" | "6-8" | "8-10" | "10-12";
+
+function missionMatchesAgeBand(level: string, band: AgeBand) {
+  if (band === "all") return true;
+  const [from, to] = band.split("-").map(Number);
+  const range = level.match(/\d+/g)?.map(Number) ?? [];
+  return range.length === 2 && range[0] <= to && range[1] >= from;
+}
+
 export function LearnSession({ save, setSave }: { save: Save; setSave: (s: Save) => void }) {
+  const [ageFilter, setAgeFilter] = useState<AgeBand>("all");
+  const [filterNotice, setFilterNotice] = useState<string | null>(null);
   const [missionId, setMissionId] = useState<MissionId>("m1");
   const mission = missionById(missionId);
   const [program, setProgram] = useState<Step[]>([]);
@@ -38,6 +49,49 @@ export function LearnSession({ save, setSave }: { save: Save; setSave: (s: Save)
   const displayName = save.name.trim() || critter.name;
   const locked = mission.club && !hasClub(save);
   const nextId = nextMissionId(missionId);
+  const ageBands = [
+    { id: "all", label: "All ages" },
+    { id: "6-8", label: "Ages 6–8" },
+    { id: "8-10", label: "Ages 8–10" },
+    { id: "10-12", label: "Ages 10–12" },
+  ] as const;
+  const visibleMissions = MISSIONS.filter((m) => missionMatchesAgeBand(m.level, ageFilter)).sort((a, b) => {
+    if (ageFilter === "all") return 0;
+    const [from, to] = ageFilter.split("-").map(Number);
+    const aRange = a.level.match(/\d+/g)?.map(Number) ?? [];
+    const bRange = b.level.match(/\d+/g)?.map(Number) ?? [];
+    const aExact = aRange[0] === from && aRange[1] === to;
+    const bExact = bRange[0] === from && bRange[1] === to;
+    return Number(bExact) - Number(aExact);
+  });
+
+  function chooseAgeBand(next: (typeof ageBands)[number]["id"]) {
+    setAgeFilter(next);
+    setFilterNotice(null);
+    const matches = MISSIONS.filter((m) => missionMatchesAgeBand(m.level, next));
+    if (next === "all") {
+      if (matches.length && !matches.some((m) => m.id === missionId)) setMissionId(matches[0].id);
+      return;
+    }
+    const [from, to] = next.split("-").map(Number);
+    const exact = matches.find((m) => {
+      const range = m.level.match(/\d+/g)?.map(Number) ?? [];
+      return range[0] === from && range[1] === to;
+    });
+    if (exact || matches.length) setMissionId((exact ?? matches[0]).id);
+  }
+
+  function goToNextMission() {
+    if (!nextId) return;
+    const nextMission = missionById(nextId);
+    if (!missionMatchesAgeBand(nextMission.level, ageFilter)) {
+      setAgeFilter("all");
+      setFilterNotice("Showing all ages so you can keep following the lesson path.");
+    } else {
+      setFilterNotice(null);
+    }
+    setMissionId(nextId);
+  }
 
   useEffect(() => {
     setProgram([]);
@@ -113,9 +167,29 @@ export function LearnSession({ save, setSave }: { save: Save; setSave: (s: Save)
   return (
     <div className="learn-wrap">
       <ProgressTrack save={save} />
+      <div className="age-filter card-panel" role="group" aria-label="Filter lessons by age">
+        <div>
+          <p className="kicker">Pick your path</p>
+          <p className="muted">Choose an age range to find a good next challenge.</p>
+          {filterNotice && <p className="muted" role="status">{filterNotice}</p>}
+        </div>
+        <div className="age-filter-options">
+          {ageBands.map((band) => (
+            <button
+              key={band.id}
+              type="button"
+              className={ageFilter === band.id ? "age-filter-btn is-on" : "age-filter-btn"}
+              aria-pressed={ageFilter === band.id}
+              onClick={() => chooseAgeBand(band.id)}
+            >
+              {band.label}
+            </button>
+          ))}
+        </div>
+      </div>
       <div className="learn-layout">
         <aside className="mission-switch" aria-label="Missions">
-          {MISSIONS.map((m) => {
+          {visibleMissions.map((m) => {
             const on = m.id === missionId;
             const done = save.cleared.includes(m.id);
             return (
@@ -123,7 +197,7 @@ export function LearnSession({ save, setSave }: { save: Save; setSave: (s: Save)
                 key={m.id}
                 type="button"
                 className={`mission-card${on ? " is-on" : ""}${done ? " is-done" : ""}`}
-                onClick={() => setMissionId(m.id)}
+                onClick={() => { setFilterNotice(null); setMissionId(m.id); }}
               >
                 <span className="mission-kicker">
                   {m.club ? "Club" : "Free"} · {m.level}
@@ -134,6 +208,7 @@ export function LearnSession({ save, setSave }: { save: Save; setSave: (s: Save)
               </button>
             );
           })}
+          {visibleMissions.length === 0 && <p className="muted">No lessons in this age range yet. Try all ages.</p>}
         </aside>
 
         <section className="learn-stage card-panel">
@@ -160,7 +235,7 @@ export function LearnSession({ save, setSave }: { save: Save; setSave: (s: Save)
                   Run it again
                 </button>
                 {nextId && (
-                  <button type="button" className="btn btn-teal" onClick={() => setMissionId(nextId)}>
+                  <button type="button" className="btn btn-teal" onClick={goToNextMission}>
                     Next lesson
                   </button>
                 )}
