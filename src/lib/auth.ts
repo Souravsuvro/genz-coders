@@ -1,6 +1,7 @@
 import { betterAuth } from "better-auth";
 import { nextCookies } from "better-auth/next-js";
 import { Pool } from "pg";
+import { normalizePostgresUrl } from "@/lib/postgres-url";
 
 /**
  * Better Auth → Supabase Postgres.
@@ -25,7 +26,7 @@ function createPool() {
     return new Pool({ connectionString: "postgresql://invalid:invalid@127.0.0.1:1/invalid" });
   }
   return new Pool({
-    connectionString: url,
+    connectionString: normalizePostgresUrl(url),
     max: 5,
     idleTimeoutMillis: 10_000,
     connectionTimeoutMillis: 8_000,

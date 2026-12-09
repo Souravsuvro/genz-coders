@@ -1,4 +1,5 @@
 import { Pool, type QueryResultRow } from "pg";
+import { normalizePostgresUrl } from "@/lib/postgres-url";
 
 /**
  * Shared Postgres pool → Supabase (or any Postgres).
@@ -27,7 +28,7 @@ export function getPool(): Pool {
   }
   if (!pool) {
     pool = new Pool({
-      connectionString: url,
+      connectionString: normalizePostgresUrl(url),
       // Supabase pooler + serverless: keep connections short-lived
       max: 5,
       idleTimeoutMillis: 10_000,
