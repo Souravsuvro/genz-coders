@@ -42,9 +42,14 @@ export function Shell({
         </Link>
         <nav className="academy-nav" aria-label="Main">
           {LINKS.map((item) => {
-            const on = path === item.href || (item.href !== "/" && path.startsWith(item.href + "/"));
+            const on = path === item.href || path.startsWith(item.href + "/");
             return (
-              <Link key={item.href} href={item.href} className={on ? "nav-link is-on" : "nav-link"} aria-current={on ? "page" : undefined}>
+              <Link
+                key={item.href}
+                href={item.href}
+                className={on ? "nav-link is-on" : "nav-link"}
+                aria-current={on ? "page" : undefined}
+              >
                 {item.label}
               </Link>
             );
@@ -58,7 +63,12 @@ export function Shell({
             ★ {save.stars}
           </span>
           {onToggleMute && (
-            <button type="button" className="icon-btn" onClick={onToggleMute} aria-label={save.muted ? "Unmute sounds" : "Mute sounds"}>
+            <button
+              type="button"
+              className="icon-btn"
+              onClick={onToggleMute}
+              aria-label={save.muted ? "Unmute sounds" : "Mute sounds"}
+            >
               {save.muted ? "🔇" : "🔊"}
             </button>
           )}
