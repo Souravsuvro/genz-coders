@@ -6,4 +6,6 @@ export const authClient = createAuthClient({
   baseURL: typeof window !== "undefined" ? window.location.origin : undefined,
 });
 
-export const { signIn, signUp, signOut, useSession, forgetPassword, requestPasswordReset } = authClient;
+// Only export methods that exist on the client type.
+// Password-reset is handled optionally inside /login (needs a mail provider).
+export const { signIn, signUp, signOut, useSession } = authClient;
