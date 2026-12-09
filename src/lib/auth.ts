@@ -5,9 +5,20 @@ import { Pool } from "pg";
 /**
  * Better Auth → Supabase Postgres.
  * Tables: user, session, account, verification (see supabase/migrations/).
+ *
+ * Prefers DATABASE_URL; falls back to POSTGRES_URL from the Supabase ↔ Vercel integration.
  */
+function resolveDatabaseUrl(): string | undefined {
+  return (
+    process.env.DATABASE_URL?.trim() ||
+    process.env.POSTGRES_URL?.trim() ||
+    process.env.POSTGRES_PRISMA_URL?.trim() ||
+    undefined
+  );
+}
+
 function createPool() {
-  const url = process.env.DATABASE_URL;
+  const url = resolveDatabaseUrl();
   if (!url) {
     // Build / typecheck without env still needs a constructible module.
     // Runtime requests that hit auth will fail clearly when URL is missing.
