@@ -23,4 +23,4 @@ Recommendation for discussion: A as a limited first release, then sequence B and
 - Should the platform remain browser-local initially, or should child progress sync to parent-managed accounts?
 - For paid books, is there a rights-cleared catalog/content source, and should purchases be handled by a payment provider or the existing manual workflow?
 
-No user stories or implementation requirements are approved yet.
+This discovery note predates the user's approval. Phase 1 requirements are approved in `.10x/decisions/product-manager/learning-hub.md` and specified in `.10x/specs/2026-12-09-phase1-learning-hub.md`.

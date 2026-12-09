@@ -10,4 +10,4 @@
 - Existing UI uses shared `Shell`, `ProgressTrack`, design tokens and CSS in `globals.css` / `home-games.css`.
 - No `.10x` state, AGENTS.md, app-builder clone, asset library, PDF endpoint, or video library was found in the initial scan.
 
-Constraints: use existing React/CSS conventions; preserve current routes and local progress behavior unless separately scoped. Do not promise secure paid access while membership is only client-side. Verify source licenses and age relevance before publishing third-party resources. Avoid storing child-identifiable data without a product/privacy decision.
+Constraints: use existing React/CSS conventions; preserve current routes and local progress behavior unless separately scoped. Do not promise secure paid access while membership is only client-side. Verify source licenses and age relevance before publishing third-party resources. Avoid storing child-identifiable data without a product/privacy decision. The user approved the Phase 1 learning hub design documented in `.10x/decisions/architect/learning-hub.md`.
