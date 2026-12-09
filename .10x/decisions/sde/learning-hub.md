@@ -1,6 +1,6 @@
 # Phase 1 implementation record
 
-**Status:** Implemented and locally verified, 2026-12-09.
+**Status:** Implemented, locally verified, and deployed to Vercel Production, 2026-12-09.
 
 ## Changes
 
@@ -14,7 +14,7 @@
 
 - Existing localStorage remains the only learner progress store. The new creative challenge itself is session-only.
 - Paid downloads remain out of scope; the client-side receipt gate is not trusted for entitlements.
-- `npm run typecheck` and `npm run build` passed. Manual browser checks confirmed age-band selection, resource rendering, creative program playback, and immediate reset/rerun. No automated test suite is defined in `package.json`.
+- `npm run typecheck` and `npm run build` passed. Manual browser checks confirmed age-band selection and progression, resource rendering, creative program playback, and immediate reset/rerun locally; deployed homepage, resources, and challenge were also checked. No automated test suite is defined in `package.json`.
 
 ## Files changed
 
