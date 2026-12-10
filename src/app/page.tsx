@@ -99,12 +99,12 @@ export default function Home() {
       <section className="home-section maker-feature card-panel">
         <div className="maker-feature-copy">
           <p className="kicker">Watch it · Make it · Run it</p>
-          <h2>Get inspired, then build your own idea</h2>
-          <p className="section-sub">Explore short Scratch Team videos, free printable activities, and a brand-new dance coding challenge.</p>
+          <h2>Now make a story of your own</h2>
+          <p className="section-sub">Build a tiny scene with a character, a backdrop, and a sequence of code blocks. Your story stays on this device.</p>
         </div>
         <div className="hero-actions">
           <Link href="/resources" className="btn btn-quiet">Browse learning resources</Link>
-          <Link href="/games/creature-lab" className="btn btn-gold">Code a creature dance</Link>
+          <Link href="/studio" className="btn btn-gold">Open Story Studio</Link>
         </div>
       </section>
 

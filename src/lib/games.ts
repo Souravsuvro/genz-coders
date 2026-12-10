@@ -1,4 +1,4 @@
-export type GameId = "pattern" | "bug" | "path" | "creature-lab";
+export type GameId = "pattern" | "bug" | "path" | "creature-lab" | "story-studio";
 
 export type GameMeta = {
   id: GameId;
@@ -50,6 +50,16 @@ export const GAMES: GameMeta[] = [
     blurb: "Choose a character, build an action sequence, then run your tiny dance program.",
     emoji: "🪩",
     href: "/games/creature-lab",
+    free: true,
+  },
+  {
+    id: "story-studio",
+    title: "Story Studio",
+    skill: "Creative coding",
+    ages: "6–12",
+    blurb: "Choose a character and scene, arrange simple code blocks, and bring a little story to life.",
+    emoji: "🎬",
+    href: "/studio",
     free: true,
   },
 ];
