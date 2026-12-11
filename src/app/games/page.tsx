@@ -13,33 +13,30 @@ export default function GamesHubPage() {
         <p className="kicker">Free · No membership needed</p>
         <h1>Creative coding games</h1>
         <p className="lede">
-          Short play sessions that train the same skills as real lessons: order, memory, debugging, and planning. Built for ages
-          6–12.
+          Sequences, debugging, planning, quizzes, mazes, and catch — practice coding skills without a club receipt.
         </p>
       </section>
       <div className="games-grid">
         {GAMES.map((g) => (
-          <article key={g.id} className="game-card card-panel">
+          <Link key={g.id} href={g.href} className="game-card">
             <span className="game-emoji" aria-hidden>
               {g.emoji}
             </span>
-            <p className="kicker">
+            <h2>{g.title}</h2>
+            <p className="game-meta">
               {g.skill} · {g.ages}
             </p>
-            <h2>{g.title}</h2>
             <p>{g.blurb}</p>
-            <Link href={g.href} className="btn btn-teal">
-              Play free →
-            </Link>
-          </article>
+          </Link>
         ))}
       </div>
-      <p className="muted games-foot">
-        Finished a game? Try a full meadow lesson in{" "}
-        <Link href="/learn" className="text-btn">
-          Learn
+      <p style={{ marginTop: "1.25rem" }}>
+        <Link href="/tutorials" className="btn btn-quiet">
+          Tutorials
+        </Link>{" "}
+        <Link href="/problems" className="btn btn-quiet">
+          Problems
         </Link>
-        .
       </p>
     </Shell>
   );
