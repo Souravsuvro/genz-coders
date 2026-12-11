@@ -23,6 +23,16 @@ export const metadata: Metadata = {
   ],
   robots: { index: true, follow: true },
   alternates: { canonical: "/" },
+  icons: {
+    icon: [
+      { url: "/favicon.svg", type: "image/svg+xml" },
+      { url: "/favicon.ico", sizes: "32x32" },
+      { url: "/favicon-32.png", type: "image/png", sizes: "32x32" },
+      { url: "/icon-192.png", type: "image/png", sizes: "192x192" },
+    ],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
+  },
+  manifest: "/site.webmanifest",
   openGraph: {
     type: "website",
     locale: "en_BD",
@@ -30,11 +40,20 @@ export const metadata: Metadata = {
     siteName: SITE.name,
     title: `${SITE.name} — coding club for ages 6–12`,
     description: SITE.description,
+    images: [
+      {
+        url: "/og.jpg",
+        width: 1200,
+        height: 630,
+        alt: "GENZ CODERS — block coding for ages 6–12",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: `${SITE.name} — coding club for ages 6–12`,
     description: SITE.description,
+    images: ["/og.jpg"],
   },
   themeColor: "#0F6E6A",
 };
