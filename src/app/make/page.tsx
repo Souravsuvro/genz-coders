@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
 import { Shell } from "@/components/Shell";
 import { useSave } from "@/components/useSave";
 import { ACTS, CHALLENGES, type Act, reached, runProgram, startPose } from "@/lib/maker";
@@ -11,8 +12,8 @@ export default function MakePage() {
   const { save, toggleMute, writeError } = useSave();
   const [age, setAge] = useState<"6–8" | "8–10" | "10–12">("6–8");
   const visible = CHALLENGES.filter((c) => c.ages === age);
-  const [id, setId] = useState(visible[0].id);
-  const challenge = CHALLENGES.find((c) => c.id === id) ?? visible[0];
+  const [id, setId] = useState(visible[0]?.id ?? CHALLENGES[0].id);
+  const challenge = CHALLENGES.find((c) => c.id === id) ?? visible[0] ?? CHALLENGES[0];
   const [program, setProgram] = useState<Act[]>(challenge.broken ?? []);
   const [frame, setFrame] = useState(0);
   const [msg, setMsg] = useState("Build a program, then run it.");
@@ -62,12 +63,18 @@ export default function MakePage() {
 
   return (
     <Shell save={save} onToggleMute={toggleMute} writeError={writeError}>
-      <p className="kicker">Maker desk · latest staging</p>
-      <h1>Make a path. Then fix it.</h1>
-      <p className="lede">
-        Write a short program, watch the pal run, and repair a broken picnic. {clears.length} paths saved on this device.
-      </p>
-      <div className="story-picks">
+      <section className="games-hero">
+        <p className="kicker">Maker desk</p>
+        <h1>Make a path. Then fix it.</h1>
+        <p className="lede">
+          Write a short program, watch the pal run, and repair a broken picnic. {clears.length} paths saved on this device.
+        </p>
+        <div className="hero-actions">
+          <Link href="/games" className="btn btn-quiet">Games hub</Link>
+          <Link href="/learn" className="btn btn-quiet">Full missions</Link>
+        </div>
+      </section>
+      <div className="story-picks" style={{ marginBottom: "1rem" }}>
         {(["6–8", "8–10", "10–12"] as const).map((band) => (
           <button
             key={band}
@@ -83,39 +90,36 @@ export default function MakePage() {
           </button>
         ))}
       </div>
-      <section className="home-section" style={{ display: "grid", gap: "1rem" }}>
-        <div className="story-picks">
+      <div className="maker-layout">
+        <div className="card-panel stack-gap">
+          <p className="kicker">Challenges</p>
           {visible.map((c) => (
             <button key={c.id} type="button" className={id === c.id ? "btn btn-gold" : "btn btn-quiet"} onClick={() => pickChallenge(c.id)}>
-              {clears.includes(c.id) ? "★ " : ""}
-              {c.title}
+              {clears.includes(c.id) ? "★ " : ""}{c.title}
             </button>
           ))}
         </div>
         <div className="card-panel">
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(5, 1fr)", gap: 6, maxWidth: 360 }}>
+          <div className="maker-grid" aria-label="Meadow grid">
             {Array.from({ length: 25 }, (_, n) => {
               const r = Math.floor(n / 5);
               const c = n % 5;
               const here = pose.r === r && pose.c === c;
               const star = challenge.star.r === r && challenge.star.c === c;
-              return (
-                <div key={n} style={{ aspectRatio: "1", display: "grid", placeItems: "center", borderRadius: 12, background: "#f4efe4", fontSize: 22 }}>
-                  {here ? "🦊" : star ? "🥭" : ""}
-                </div>
-              );
+              return <div key={n} className="maker-cell">{here ? "🦊" : star ? "🥭" : ""}</div>;
             })}
           </div>
           <p className="story-line">{challenge.goal}</p>
-          <p>{msg}</p>
+          <p className={msg.includes("worked") ? "form-ok" : "muted"}>{msg}</p>
         </div>
-        <div className="card-panel">
-          <ol className="program">
-            {program.length === 0 ? <li className="program-empty">Empty. Add a step.</li> : null}
+        <div className="card-panel stack-gap">
+          <p className="kicker">Your program</p>
+          <ol className="maker-program">
+            {program.length === 0 ? <li className="muted">Empty. Add a step.</li> : null}
             {program.map((act, i) => (
-              <li key={`${act}-${i}`} className="step-name">
-                {i + 1}. {ACTS.find((a) => a.id === act)?.label}
-                <button type="button" onClick={() => setProgram(program.filter((_, j) => j !== i))}>Remove</button>
+              <li key={`${act}-${i}`}>
+                <span>{i + 1}. {ACTS.find((a) => a.id === act)?.label}</span>
+                <button type="button" className="text-btn" onClick={() => setProgram(program.filter((_, j) => j !== i))}>Remove</button>
               </li>
             ))}
           </ol>
@@ -131,7 +135,7 @@ export default function MakePage() {
           </div>
           <p className="muted">{challenge.hint}</p>
         </div>
-      </section>
+      </div>
     </Shell>
   );
 }
