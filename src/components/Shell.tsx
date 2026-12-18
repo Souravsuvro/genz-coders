@@ -11,13 +11,12 @@ import { SITE, mailtoHref, whatsappHref } from "@/lib/site";
 
 const LINKS = [
   { href: "/play", label: "Play" },
-  { href: "/make", label: "Make" },
+  { href: "/puzzles", label: "Puzzles" },
   { href: "/games", label: "Games" },
-  { href: "/studio", label: "Story" },
+  { href: "/tutorials", label: "Lessons" },
   { href: "/learn", label: "Missions" },
-  { href: "/problems", label: "Problems" },
-  { href: "/guide", label: "Guide" },
   { href: "/join", label: "Club" },
+  { href: "/guide", label: "Guide" },
   { href: "/about", label: "Studio" },
   { href: "/contact", label: "Contact" },
 ] as const;
@@ -62,41 +61,21 @@ export function Shell({
           </Link>
         </nav>
         <div className="bar-meta">
-          <span className="star-pill" title="Stars earned">
-            ★ {save.stars}
-          </span>
+          <span className="star-pill" title="Stars earned">★ {save.stars}</span>
           {onToggleMute && (
-            <button
-              type="button"
-              className="icon-btn"
-              onClick={onToggleMute}
-              aria-label={save.muted ? "Unmute sounds" : "Mute sounds"}
-            >
+            <button type="button" className="icon-btn" onClick={onToggleMute} aria-label={save.muted ? "Unmute sounds" : "Mute sounds"}>
               {save.muted ? "🔇" : "🔊"}
             </button>
           )}
         </div>
       </header>
-      <div className="progress-strip">
-        <ProgressTrack save={save} compact writeError={writeError} />
-      </div>
+      {writeError ? <p className="form-error" style={{ padding: "0 1rem" }}>{writeError}</p> : null}
+      <ProgressTrack save={save} />
       <main className="academy-main">{children}</main>
       <footer className="academy-foot">
+        <p>{SITE.name} · {SITE.author}</p>
         <p>
-          Designed and built by{" "}
-          <Link href="/about" className="text-btn">
-            {SITE.author}
-          </Link>
-          , {SITE.role}.
-        </p>
-        <p>
-          <a href={whatsappHref} rel="noopener noreferrer" className="text-btn">
-            WhatsApp {SITE.whatsappDisplay}
-          </a>
-          {" · "}
-          <a href={mailtoHref} className="text-btn">
-            {SITE.email}
-          </a>
+          <a href={mailtoHref}>{SITE.email}</a> · <a href={whatsappHref}>WhatsApp {SITE.whatsappDisplay}</a>
         </p>
       </footer>
     </div>
