@@ -217,3 +217,15 @@
 .art-swatch{width:36px;height:36px;border-radius:999px;border:2px solid transparent}
 .art-swatch.is-on{border-color:#1b2a22}
 .art-canvas{width:100
+.play-hero{padding:1.2rem;margin-bottom:1rem;background:linear-gradient(135deg,#e7f3ee,#fff4d6)}
+.play-split{display:grid;gap:1rem}
+@media(min-width:900px){.play-split{grid-template-columns:1fr 1fr}}
+.story-picks{display:flex;flex-wrap:wrap;gap:.4rem;margin:.5rem 0}
+.story-line{min-height:4rem;padding:.8rem;border-radius:.9rem;background:var(--color-paper)}
+.quest-choices{display:grid;gap:.4rem}
+.snack-row{display:flex;flex-wrap:wrap;gap:.5rem}
+.snack-btn{min-height:52px;border-radius:1rem;border:1px solid var(--color-line);background:#fff;font:inherit;font-weight:800}
+.art-tools{display:flex;gap:.4rem;margin:.5rem 0}
+.art-swatch{width:36px;height:36px;border-radius:999px;border:2px solid transparent}
+.art-swatch.is-on{border-color:#1b2a22}
+.art-canvas{width:100%;border-radius:1rem;border:1px solid var(--color-line);touch-action:none;background:#f4efe4}
