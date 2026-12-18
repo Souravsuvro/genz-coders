@@ -21,21 +21,20 @@ export default function Home() {
       <section className="home-hero">
         <div className="home-hero-glow" aria-hidden />
         <div className="home-hero-copy">
-          <p className="pill-tag">Ages 6–12 · Bangladesh & beyond</p>
+          <p className="pill-tag">Ages 6–12 · Play first</p>
           <h1>
-            Learn to code
-            <span className="home-hero-accent"> by playing</span>
+            Play the meadow
+            <span className="home-hero-accent"> — coding hides inside</span>
           </h1>
           <p className="lede">
-            Stack blocks, fix bugs, echo patterns, and guide a critter to the stars. Free games and lessons first — club when you
-            are ready for loops.
+            Funny stories, snack brains, and pal quests. Free games and missions stay one tap away. Club when loops get interesting.
           </p>
           <div className="hero-actions">
-            <Link href="/games" className="btn btn-gold btn-lg">
-              Play free games
+            <Link href="/play" className="btn btn-gold btn-lg">
+              Enter Play Meadow
             </Link>
-            <Link href="/learn" className="btn btn-teal btn-lg">
-              Start free lessons
+            <Link href="/games" className="btn btn-teal btn-lg">
+              Free games
             </Link>
           </div>
           <ul className="hero-bullets">

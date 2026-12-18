@@ -10,17 +10,15 @@ import { authClient } from "@/lib/auth-client";
 import { SITE, mailtoHref, whatsappHref } from "@/lib/site";
 
 const LINKS = [
+  { href: "/play", label: "Play" },
   { href: "/games", label: "Games" },
-  { href: "/learn", label: "Learn" },
-  { href: "/tutorials", label: "Tutorials" },
+  { href: "/studio", label: "Story" },
+  { href: "/learn", label: "Missions" },
   { href: "/problems", label: "Problems" },
-  { href: "/resources", label: "Resources" },
-  { href: "/games/creature-lab", label: "Create" },
   { href: "/guide", label: "Guide" },
-  { href: "/plan", label: "Plan" },
+  { href: "/join", label: "Club" },
   { href: "/about", label: "Studio" },
   { href: "/contact", label: "Contact" },
-  { href: "/join", label: "Club" },
 ] as const;
 
 export function Shell({
