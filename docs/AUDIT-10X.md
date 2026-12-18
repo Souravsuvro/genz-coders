@@ -1,19 +1,16 @@
-# Staging audit — Play Meadow (not on main)
+# Staging is newer than Play Meadow alone
 
-Compared with Scratch, Code.org, and Tynker, the live product still reads as a worksheet: grid missions, eight mini-games, no story world, no unlock chain, and a home headline that says "learn to code."
+## What professional platforms do that we still don't copy
+- **Scratch:** remix a project, costumes, a stage you control.
+- **Code.org:** a puzzle with a run button and a wrong program you repair.
+- **Tynker:** age bands that change the first activity.
 
-This branch does **not** merge to `main`. It adds:
+## What this staging update adds
+- **Maker desk** at `/make`: hop, turn, share, and Hop ×3 (a loop without a textbook).
+- Age bands 6–8, 8–10, 10–12 each open a different challenge.
+- **Fix the picnic** starts with a broken program. One wrong turn. The kid repairs it.
+- Run animates the pal. A clear is saved on the device.
+- Home now offers Make next to Play.
 
-- `/play` Play Meadow: 3 story packs (9 tales), 6 unlockable snack levels, help-a-pal quests, meadow paint pad
-- Home and nav lead with play, not a lesson
-- Clears saved locally (`genz-play-meadow-v1`) so parent cloud progress is unchanged
-
-Still missing versus those platforms (do not ship until you say so):
-
-- Remixable projects and a kid-safe gallery
-- Real block workspace beyond the grid runner
-- Adaptive hints and a grounded AI coach
-- Parent weekly report
-- Shared sprite costumes (must stay original — no borrowed characters)
-
-Promote this branch only after you have tried `/play` on the preview and it feels like play, not homework.
+## Still later, not on main
+Remix gallery, costumes, parent weekly email, and a grounded coach. Promote only after `/make` feels like making, not reading.

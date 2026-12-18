@@ -33,8 +33,8 @@ export default function Home() {
             <Link href="/play" className="btn btn-gold btn-lg">
               Enter Play Meadow
             </Link>
-            <Link href="/games" className="btn btn-teal btn-lg">
-              Free games
+            <Link href="/make" className="btn btn-teal btn-lg">
+              Make a path
             </Link>
           </div>
           <ul className="hero-bullets">
