@@ -5,9 +5,7 @@ export type MakerChallenge = {
   ages: "6–8" | "8–10" | "10–12";
   title: string;
   goal: string;
-  /** Target cell after a correct program. Row 0 is the top. */
   star: { r: number; c: number };
-  /** Optional broken program the kid must repair. */
   broken?: Act[];
   hint: string;
 };
@@ -21,9 +19,11 @@ export const ACTS: { id: Act; label: string }[] = [
 
 export const CHALLENGES: MakerChallenge[] = [
   { id: "mango-lane", ages: "6–8", title: "Mango lane", goal: "Hop to the mango.", star: { r: 1, c: 2 }, hint: "Three hops. No turns." },
+  { id: "puddle-skip", ages: "6–8", title: "Puddle skip", goal: "Reach the star without stepping off the grass.", star: { r: 2, c: 2 }, hint: "Two hops is enough." },
   { id: "wrap-corner", ages: "8–10", title: "Wrap corner", goal: "Turn, then hop to the wrap.", star: { r: 2, c: 4 }, hint: "Two hops, turn right, two hops." },
   { id: "fix-picnic", ages: "8–10", title: "Fix the picnic", goal: "The program turns too soon. Repair it.", star: { r: 1, c: 2 }, broken: ["hop", "left", "hop"], hint: "Swap the turn for a hop." },
   { id: "share-loop", ages: "10–12", title: "Share loop", goal: "Hop three times, then share.", star: { r: 1, c: 2 }, hint: "Use “Hop ×3”, then Share." },
+  { id: "scout-turn", ages: "10–12", title: "Scout turn", goal: "Face east, then hop to the edge star.", star: { r: 4, c: 4 }, hint: "Turn right once, then hop twice." },
 ];
 
 export type Pose = { r: number; c: number; dir: 0 | 1 | 2 | 3; shared: boolean };
