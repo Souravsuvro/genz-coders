@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import "./home-games.css";
+import "./site-chrome.css";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
